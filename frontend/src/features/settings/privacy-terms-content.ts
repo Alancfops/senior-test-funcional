@@ -1,4 +1,4 @@
-/** Texto institucional resumido — aviso ao titular (TCC / piloto). Não substitui parecer jurídico. */
+/** Texto institucional resumido — aviso ao titular (piloto). Não substitui parecer jurídico. */
 export const PRIVACY_TERMS_SECTIONS = [
   {
     title: 'Privacidade e proteção de dados',
@@ -43,7 +43,7 @@ export const PRIVACY_TERMS_SECTIONS = [
     title: 'Termos de uso',
     paragraphs: [
       'Uso restrito a profissionais habilitados na aplicação de instrumentos funcionais. Mantenha suas credenciais em sigilo.',
-      'Versão piloto/acadêmica: disponibilidade e retenção de dados seguem política institucional do controlador do projeto.',
+      'Versão piloto: disponibilidade e retenção de dados seguem política institucional do controlador do projeto.',
     ],
   },
 ] as const;

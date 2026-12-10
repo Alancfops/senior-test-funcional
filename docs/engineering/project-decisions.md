@@ -4,9 +4,9 @@ Decisões explícitas do titular/equipe que orientam implementação e documenta
 
 ---
 
-## 2026-07-21 — Infraestrutura de e-mail (TCC)
+## 2026-07-21 — Infraestrutura de e-mail
 
-**Decisão:** **não comprar domínio** nem registrar DNS para remetente institucional neste ciclo (TCC / entrega acadêmica).
+**Decisão:** **não comprar domínio** nem registrar DNS para remetente institucional neste ciclo.
 
 **Implicações para engenharia:**
 
@@ -19,7 +19,7 @@ Decisões explícitas do titular/equipe que orientam implementação e documenta
 | Firebase / Supabase Auth no lugar do Nest | **Não adotado** — auth permanece NestJS + PostgreSQL; e-mail RF003 via `MAIL_PROVIDER=gmail` |
 | `MAIL_PROVIDER=console` | Somente CI/offline — **não** apresentação final ao usuário |
 
-**Evolução futura (pós-TCC, se o produto for comercializado):** migrar para provedor transacional + domínio verificado; trocar só `notifications/` e `MAIL_*` — fluxo HTTP e telas RF003 permanecem.
+**Evolução futura (se o produto for comercializado):** migrar para provedor transacional + domínio verificado; trocar só `notifications/` e `MAIL_*` — fluxo HTTP e telas RF003 permanecem.
 
 **Referências:** [backend/README.md § RF003](../../../stf-api/docs/backend/README.md), [requirements.md RF003](../product/requirements.md), `backend/.env.example`.
 

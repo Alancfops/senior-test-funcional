@@ -32,7 +32,7 @@ O monorepo contém **`docs/`** (o quê/por quê), **`backend/`** (API) e **`fron
 | Mapa Figma ↔ rotas ↔ RFs | [frontend/figma-map.md](frontend/figma-map.md) |
 | Modelo de dados — repo `senior-test-api` | [stf-api/docs/engineering/data-model.md](../../stf-api/docs/engineering/data-model.md) |
 | Fases A→E | [engineering/repository-and-workflow.md](engineering/repository-and-workflow.md) |
-| Decisões explícitas (TCC, e-mail, escopo) | [engineering/project-decisions.md](engineering/project-decisions.md) |
+| Decisões explícitas (e-mail, escopo) | [engineering/project-decisions.md](engineering/project-decisions.md) |
 | Protocolos clínicos | [clinical-protocols/README.md](clinical-protocols/README.md) |
 | Contratos (OpenAPI) | [contracts/README.md](contracts/README.md) — snapshots quando existirem |
 | Roteiro MEEM (exemplo) | [clinical-protocols/instruments/meem/assess.md](clinical-protocols/instruments/meem/assess.md) |
