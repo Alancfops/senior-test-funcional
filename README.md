@@ -63,7 +63,7 @@ flowchart LR
 |--------|------|--------|
 | **App mobile** | `frontend/` (este repo) | Telas do aluno; token JWT guardado no `expo-secure-store`; dados do servidor via TanStack Query |
 | **STF API** | [senior-test-api](https://github.com/Alancfops/senior-test-api) | Regras, cálculo dos resultados, PDF, permissões, e-mail |
-| **PostgreSQL** | Docker / servidor | Contas, pacientes, avaliações e resultados |
+| **PostgreSQL** | Servidor (local ou gerenciado) | Contas, pacientes, avaliações e resultados |
 
 O servidor é a **fonte da verdade** clínica. Detalhes: [docs/engineering/architecture.md](docs/engineering/architecture.md).
 
@@ -75,11 +75,11 @@ O servidor é a **fonte da verdade** clínica. Detalhes: [docs/engineering/archi
 |------------|-----------------|-----|
 | **Node.js** | 20 LTS ou superior | Backend, frontend e scripts npm |
 | **npm** | 10+ | Dependências |
-| **Docker** + **Docker Compose** | recente | PostgreSQL local (recomendado) |
+| **PostgreSQL** | 16 | Banco da API (local ou gerenciado) |
 | **Git** | qualquer | Clonar o repositório |
 | **Expo Go** (opcional) | app na loja | Testar no celular físico |
 
-Sem Docker, é possível apontar `DATABASE_URL` em `../stf-api/.env` para um PostgreSQL já instalado na máquina.
+Aponte `DATABASE_URL` em `../stf-api/.env` para o PostgreSQL (instalado na máquina ou gerenciado).
 
 ---
 
@@ -97,7 +97,7 @@ make -C ../stf-api migrate    # aplica migrations Prisma (primeira vez)
 make start                    # sobe Postgres + API (:3000) + Expo
 ```
 
-O comando `make start` cria os `.env` a partir dos exemplos (se ainda não existirem), sobe o Postgres, sincroniza o IP da API no frontend e inicia API + Expo. Abre **dois processos** (API e Expo). Para encerrar: **Ctrl+C** no terminal. Para parar só o Postgres: `make stop`.
+O comando `make start` cria os `.env` a partir dos exemplos (se ainda não existirem), sincroniza o IP da API no frontend e inicia API + Expo. Abre **dois processos** (API e Expo). Para encerrar: **Ctrl+C** no terminal. O PostgreSQL precisa estar no ar (ver `DATABASE_URL`).
 
 Dependências novas ou primeira vez no projeto: `make` ou `make install` antes de `make start`.
 
@@ -111,7 +111,7 @@ O `make setup` copia `.env.example` → `.env` no repo da API se ainda não exis
 
 | Variável | Descrição |
 |----------|-----------|
-| `DATABASE_URL` | Padrão Docker: `postgresql://senior:senior@localhost:5432/senior_test?schema=public` |
+| `DATABASE_URL` | Ex.: `postgresql://senior:senior@localhost:5432/senior_test?schema=public` |
 | `JWT_ACCESS_SECRET` | Segredo JWT (mín. 32 caracteres). Gere um novo: `make secrets` |
 | `MAIL_PROVIDER` | `gmail` (e-mail real), `console` (código no terminal) ou `resend` |
 | `GMAIL_USER` / `GMAIL_APP_PASSWORD` | Conta Gmail **dedicada ao projeto** + [senha de app](https://myaccount.google.com/apppasswords) |
@@ -147,9 +147,8 @@ Execute `make help` para listar todos os alvos.
 | `make` / `make install` | `npm install` em `frontend/` |
 | `make setup` | install + `.env` do app + `make setup` da API |
 | `make start` | `.env` + API (`../stf-api`, `:3000`) + Expo |
-| `make start-backend` | Postgres + só a API (watch) |
+| `make start-backend` | Só a API (watch) |
 | `make start-frontend` | Só o Expo |
-| `make stop` | Para o Postgres da API |
 | `make lint` | Lint do app |
 | `make test` | Testes do app |
 
@@ -187,8 +186,7 @@ Swagger da API (dev): [http://localhost:3000/api/docs](http://localhost:3000/api
 | `ECONNREFUSED` / sem conexão | API rodando? `curl http://localhost:3000/health` |
 | Código de senha não chega | Spam; e-mail cadastrado? `make -C ../stf-api mail-check`; ou `MAIL_PROVIDER=console` |
 | Código inválido após reenvio | Usar código do **último** e-mail, não de tentativas anteriores |
-| Erro de banco na API | `make -C ../stf-api db-up` e `make -C ../stf-api migrate` |
-| Porta 5432 ocupada | Outro Postgres local ou container antigo — `make stop` |
+| Erro de banco na API | PostgreSQL no ar e `DATABASE_URL` correta? Depois `make -C ../stf-api migrate` |
 
 ---
 

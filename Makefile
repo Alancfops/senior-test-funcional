@@ -3,7 +3,7 @@
 # make setup    → install + .env + setup da API (../stf-api)
 # make start    → API (../stf-api) + Expo (sem npm install)
 #
-# A API NestJS + Postgres vive no repositório stf-api, clonado ao lado deste.
+# A API NestJS vive no repositório stf-api, clonado ao lado deste.
 
 SHELL := /bin/bash
 FRONTEND_DIR := frontend
@@ -11,7 +11,7 @@ API_DIR ?= ../stf-api
 
 .DEFAULT_GOAL := install
 
-.PHONY: help install setup env sync-frontend-api-url start start-backend start-frontend stop lint test
+.PHONY: help install setup env sync-frontend-api-url start start-backend start-frontend lint test
 
 help:
 	@echo "Senior Teste Funcional — alvos Make"
@@ -24,7 +24,6 @@ help:
 	@echo "  make start-backend   Postgres + API NestJS ($(API_DIR))"
 	@echo "  make lint            Lint do app"
 	@echo "  make test            Testes do app"
-	@echo "  make stop            Para o Postgres da API (processos locais: Ctrl+C)"
 	@echo ""
 	@echo "  Alvos de banco, migrations e testes da API: make -C $(API_DIR) help"
 
@@ -69,10 +68,6 @@ start-frontend: sync-frontend-api-url
 
 start-backend:
 	@$(MAKE) -C "$(API_DIR)" start
-
-stop:
-	@if [ -f "$(API_DIR)/Makefile" ]; then $(MAKE) -C "$(API_DIR)" stop; fi
-	@echo ">> Processos locais (Expo/API): use Ctrl+C no terminal do make start."
 
 lint:
 	@cd $(FRONTEND_DIR) && npm run lint
